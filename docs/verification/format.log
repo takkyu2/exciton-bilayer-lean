@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 264b7da57bd099b7cd4da15b580b32978671a60b8b396c60920f584176224cc3 submission_contract.py
+SHA256 971950a45500ad8ba8c9061eb51716bc1c38f411ff877c447b6de527b23d2c6d source_requirements.py
+SHA256 5671baebca65422b9d2d7f76f623aa7c7475f236ffd2d68d1eecef04a333cc9e verify_submission.py
+Metadata and comparator configuration agree on 10 theorems.
+26 kernel primitive targets and 43 ordered export targets agree.
+2320 Lean source headers and line counts passed.
+All 182608 physical lines. Maximum 509 in Challenge.lean
+Solution and dependencies 181927 physical lines.
+No registry request or kernel run in this format check.

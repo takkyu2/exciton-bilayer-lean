@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Exciton.bilayer_phases",
+    "Exciton.canonical_response",
+    "Exciton.plane_bounds",
+    "Exciton.fixed_distance",
+    "Exciton.no_flat_bands",
+    "Exciton.all_temperatures",
+    "Exciton.insulating_ground",
+    "Exciton.plateau_energies",
+    "Exciton.ground_multiplet",
+    "Exciton.interior_charge"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

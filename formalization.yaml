@@ -1,0 +1,415 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Finite-Temperature Excitonic Order and Counterflow Stiffness in Repulsive Spinless Fermion Bilayers",
+    "description": "We formally prove ten theorems in Lean 4.36.0 for two layers of spinless lattice fermions on full nearest-neighbor two-dimensional square and three-dimensional simple cubic tori with opposite-sign intralayer hopping of two positive magnitudes (2 and v), a uniform repulsive on-site interlayer interaction U > 0, no interlayer tunneling, no pair-hopping or exchange terms, and no external bath. Working directly in the finite-dimensional canonical particle-number sector (m, V - m) (encoded via hole occupations on the second layer, keeping all four on-site states), the unified main theorem Exciton.bilayer_phases establishes that for any dimension n in {2, 3}, any interior filling margin 0 < omega <= 1/2 and non-half-filling separation delta > 0, any finite inverse-temperature ratio B > 1, and any prescribed rational imbalance 0 < p/q < 1 with 2p != q, one fixes a finite periodic unit cell P, a base scaled inverse temperature b >= 1, and a repulsion cap Delta > 0; then for every 0 < U <= Delta there is u > 0 such that for every 0 < v <= u there is a dispersive two-valued periodic hopping pattern w with amplitudes {2, v} and positive constants (c, j, k, alpha, eta, g) satisfying, on all sufficiently large even repetitions l of P, all canonical sectors m with delta <= |2m/V - 1| <= 1 - 2*omega, and all inverse temperatures beta with b <= beta*v^2/U <= B*b: (1) positive counterflow stiffness stiffness(r, -r) >= j * sum_i r_i^2 in both 2D and 3D; (2) uniform three-dimensional excitonic long-range order Re G(x, y) >= c > 0 for every distinct pair x != y and a macroscopic correlation-matrix eigenvalue at least c*V/2; (3) two-dimensional two-sided algebraic decay k*(1 + d)^(-eta) <= Re G(x, y) <= |G(x, y)| <= (1 + d)^(-alpha) for every distinct pair at graph distance d, a distinct-cell pair lower bound Re G(x, y) >= g*(1 + R)^(-10^(-8)) at cell distance R, and a correlation-matrix eigenvalue at least g*V / (2*|P|^2*(1 + 2*l)^(10^(-8))); and (4) on identical physical tori of 2*q*l cells per axis at exact rational filling m*q = V*p and identical couplings (U, v), simultaneous persistence of all ordered bounds for w alongside an explicit dispersive two-valued dimer pattern exhibiting exponential clustering and vanishing stiffness for both in-phase and counterflow twists at every positive temperature. Nine companion public theorems establish general canonical correlation positivity and twist dominance (canonical_response), 2D all-temperature algebraic upper bounds and o(V) exciton-mode occupations (plane_bounds), fixed-distance correlation floors (fixed_distance), absence of flat bands for every two-valued periodic pattern (no_flat_bands), all-temperature exponential clustering and stiffness decay for the rational-filling insulator (all_temperatures), zero-temperature spectral isolation and ground-state cooling limits (insulating_ground), multi-sector plateau energies and single-particle charge gap >= 23*U/32 (plateau_energies), exact bipartite ground-state multiplets and staggered correlation sums (ground_multiplet), and uniform interior charge gaps for weakly coupled strong-island packings (interior_charge). All ten theorems use only Lean's three standard axioms and are verified on Linux by both Lean 4.36.0's default kernel and con-ron (--jobs=2 --verified).",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Finite-Temperature Excitonic Order and Counterflow Stiffness in Repulsive Spinless Fermion Bilayers",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained formal proof in Lean 4.36.0 (2,317 solution modules, 181,927 physical lines) directly on finite canonical occupation matrices, combining exact particle-hole Gram positivity, complex-gauge planar upper bounds, local endpoint transport, bipartite Lieb pseudospin multiplets, multi-island virtual superexchange, two-tree and singleton-reservoir periodic unit cells, exact fixed-number Fourier coefficient extraction, multiscale integer-vortex Coulomb-gas bounds, positive finite-difference counterflow stiffness bounds, and all-temperature/zero-temperature rational-filling dimer insulators. See docs/Proof.md and docs/Modules.md."
+    },
+    {
+      "title": "Possible Instability of the Semimetallic State toward Coulomb Interaction",
+      "authors": [
+        {
+          "name": "L. V. Keldysh"
+        },
+        {
+          "name": "Yu. V. Kopaev"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "Fiz. Tverd. Tela 6, 2791–2798 (1964) [Sov. Phys. Solid State 6, 2219–2224 (1965)]",
+      "note": "Foundational proposal of excitonic instability in electron-hole systems. No result from this paper is assumed."
+    },
+    {
+      "title": "Excitonic Insulator",
+      "authors": [
+        {
+          "name": "D. Jérome"
+        },
+        {
+          "name": "T. M. Rice"
+        },
+        {
+          "name": "W. Kohn"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.158.462",
+      "location": "Physical Review 158, 462–475 (1967)",
+      "note": "Foundational theory of the excitonic insulator phase. No result from this paper is assumed."
+    },
+    {
+      "title": "Possible Anomalies at a Semimetal-Semiconductor Transition",
+      "authors": [
+        {
+          "name": "B. I. Halperin"
+        },
+        {
+          "name": "T. M. Rice"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.40.755",
+      "location": "Reviews of Modern Physics 40, 755–766 (1968)",
+      "note": "Classic classification of excitonic phases and transport responses. No result from this paper is assumed."
+    },
+    {
+      "title": "A new mechanism for superconductivity: pairing between spatially separated electrons and holes",
+      "authors": [
+        {
+          "name": "Yu. E. Lozovik"
+        },
+        {
+          "name": "V. I. Yudson"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "Zh. Eksp. Teor. Fiz. 71, 738–753 (1976) [Sov. Phys. JETP 44, 389–397 (1976)]",
+      "note": "Foundational proposal of counterflow superfluidity from spatially separated electrons and holes in bilayers. No result from this paper is assumed."
+    },
+    {
+      "title": "On the decay of correlations in SO(n)-symmetric ferromagnets",
+      "authors": [
+        {
+          "name": "Oliver A. McBryan"
+        },
+        {
+          "name": "Thomas Spencer"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF01609854",
+      "location": "Communications in Mathematical Physics 53, 299–302 (1977)",
+      "note": "Background reference for complex-gauge algebraic upper bounds in two dimensions. Here the canonical fermionic complex-gauge argument is proved directly in Lean."
+    },
+    {
+      "title": "The Kosterlitz-Thouless transition in two-dimensional abelian spin systems and the Coulomb gas",
+      "authors": [
+        {
+          "name": "Jürg Fröhlich"
+        },
+        {
+          "name": "Thomas Spencer"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF01208273",
+      "location": "Communications in Mathematical Physics 81, 527–602 (1981)",
+      "note": "Background reference for multiscale integer-vortex and Coulomb-gas bounds in two dimensions. Here the multiscale vortex decomposition and charged-ring estimates are proved directly in Lean."
+    },
+    {
+      "title": "Two theorems on the Hubbard model",
+      "authors": [
+        {
+          "name": "Elliott H. Lieb"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.62.1201",
+      "location": "Physical Review Letters 62, 1201–1204 (1989)",
+      "note": "Foundational spin-reflection-positivity theorem for the attractive and bipartite repulsive Hubbard models. Here the canonical bipartite ground-state multiplet and positive-temperature finite-volume correlation/stiffness bounds are proved directly in Lean."
+    },
+    {
+      "title": "η pairing and off-diagonal long-range order in a Hubbard model",
+      "authors": [
+        {
+          "name": "Chen Ning Yang"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.63.2144",
+      "location": "Physical Review Letters 63, 2144–2147 (1989)",
+      "note": "Background reference for pseudospin pairing algebra in the Hubbard model. No result from this paper is assumed."
+    },
+    {
+      "title": "Rigorous bounds on the susceptibilities of the Hubbard model",
+      "authors": [
+        {
+          "name": "Kenn Kubo"
+        },
+        {
+          "name": "Tatsuya Kishi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.41.4866",
+      "location": "Physical Review B 41, 4866–4868 (1990)",
+      "note": "Background reference for finite-temperature susceptibility inequalities in the attractive Hubbard model. No result from this paper is assumed."
+    },
+    {
+      "title": "Exact demonstration of off-diagonal long-range order in the ground state of a Hubbard model",
+      "authors": [
+        {
+          "name": "Shun-Qing Shen"
+        },
+        {
+          "name": "Zhi-Ming Qiu"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.71.4238",
+      "location": "Physical Review Letters 71, 4238–4240 (1993)",
+      "note": "Background reference for ground-state ODLRO on imbalanced bipartite lattices. Here finite-temperature 3D ODLRO, 2D algebraic order, and counterflow stiffness are proved away from half filling."
+    },
+    {
+      "title": "Bose-Einstein condensation of excitons in bilayer electron systems",
+      "authors": [
+        {
+          "name": "J. P. Eisenstein"
+        },
+        {
+          "name": "A. H. MacDonald"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1038/nature03081",
+      "location": "Nature 432, 691–694 (2004)",
+      "note": "Physical context for bilayer excitonic condensation and counterflow transport. No result from this paper is assumed."
+    },
+    {
+      "title": "Exciton Condensation in Bilayer Quantum Hall Systems",
+      "authors": [
+        {
+          "name": "J. P. Eisenstein"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1146/annurev-conmatphys-031113-133832",
+      "location": "Annual Review of Condensed Matter Physics 5, 159–181 (2014)",
+      "note": "Experimental and physical review of bilayer exciton condensation and counterflow superfluidity. No result from this paper is assumed."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/quantum-bkt-lean",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization (Zenodo https://doi.org/10.5281/zenodo.25569339). Eight foundational helper modules (Exciton/{Gauge,Plane,Power,Pressure,ProductLimit,Radial,Sandwich,TraceBoard}.lean) adapt finite-dimensional matrix-trace, cut-counting, and cosh-gauge utilities from QXY/ there, and scripts/check.py adapts its single-pass verification harness."
+    },
+    {
+      "id": "https://github.com/takkyu2/nagaoka-finite-u-lean",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization (Zenodo https://doi.org/10.5281/zenodo.25667861). The single-factor Jordan-Wigner toggle proof in Exciton/CAR.lean adapts FiniteU/CAR.lean there to arbitrary finite site sets and complex matrices."
+    },
+    {
+      "id": "https://github.com/takkyu2/square-xxz-lean",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization. The finite-dimensional Lie product limit in Exciton/ProductLimit.lean descends (via quantum-bkt-lean) from XXZ/Gate.lean there."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B26"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent developed the formal proofs, independent specification, verification scripts, and documentation.",
+        "prompting_notes": "The author specified the repulsive spinless fermion bilayer Hamiltonian, canonical particle-number sector (m, V - m), the ten public theorems covering 3D ODLRO, 2D two-sided algebraic correlations, counterflow stiffness, rational-filling insulating contrast, and spectral/charge-gap bounds, together with Palomar verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All ten comparison targets in comparator.json and their complete 2,317-module proof closure (Solution.lean and 2,316 Exciton/ modules, 181,927 physical lines) are proved directly without importing Challenge.lean. Challenge.lean imports only Mathlib and contains exactly one deliberate sorry slot per public theorem statement (10 total); it never enters the solution import closure.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Exciton.bilayer_phases",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.canonical_response",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.plane_bounds",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.fixed_distance",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.no_flat_bands",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.all_temperatures",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.insulating_ground",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.plateau_energies",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.ground_multiplet",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Exciton.interior_charge",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "Representation and physical observables: the second occupation bitset counts holes relative to a filled second layer, while keeping all four on-site Fock states; Exciton.particle_numbers verifies that Sector X m carries exact physical electron counts (m, V - m) where V = Fintype.card X, and Exciton.H_pair verifies the exact unitary particle-hole identity with the spin-balanced attractive Hubbard Hamiltonian. Totalized Mathlib operators: free divides -Real.log Z by beta and curvature uses Mathlib's totalized deriv; CanonicalResponse explicitly certifies 0 < Z and ContDiff R 2 for all beta > 0, and InsulatingGround explicitly certifies DifferentiableAt R F 0 and DifferentiableAt R (deriv F) 0 for the lowest eigenvalue F(t) along every twist line. Likewise, ground energies E := sInf (Set.range hH.eigenvalues) are taken over nonempty finite sets of real eigenvalues of verified Hermitian matrices (m <= V ensures Fixed X m is nonempty, and InsulatingGround explicitly exhibits an attaining eigenvalue index i). Quantifier order and scope in BilayerPhases: the unit cell P, scaled inverse-temperature base b >= 1, and repulsion cap Delta > 0 are fixed from (n, omega, delta, B, p, q); then for each 0 < U <= Delta a weak-hopping cap u > 0 is fixed, and for each 0 < v <= u a single dispersive two-valued periodic pattern w (with hopping magnitudes {2, v}) and positive constants (c, j, k, alpha, eta, g) are fixed before the finite-box threshold l_0, all sufficiently large even repetitions l >= l_0, all canonical fillings m in [omega*V, (1 - omega)*V] with |2m - V| >= delta*V, and all inverse temperatures beta with b <= beta*v^2/U <= B*b. If the requested filling interval is empty (e.g. delta > 1 - 2*omega), PhaseWindow holds vacuously for the interval while CommonPhases still non-vacuously proves both the ordered PhaseBox bounds and the insulating Dark bounds on identical 2*q*l-cell tori at exact rational filling m*q = V*p (via an internally widened auxiliary window). Stiffness normalizes the second derivative of the free energy with respect to seam-twist angle S_i * r_i by V = Fintype.card (Point S). In 2D, the all-site algebraic lower exponent eta = 10^(-8) * 16^(5 * sum_i P_i) includes intracell endpoint-transport overhead and is strictly larger than the distinct-cell pair exponent 10^(-8), and does not match the McBryan-Spencer upper exponent alpha = [128*(1 + 2*B*b*U/v^2)]^(-1). Explicit non-claims: all ordered and insulating realizations use finite-period nearest-neighbor bond modulation rather than a spatially uniform single-site lattice; no sharp critical temperature, universal Nelson-Kosterlitz stiffness jump, exact critical exponent, or unbounded low-temperature ray beta -> infinity is claimed on the ordered side; and the insulating theorems hold for 0 < U <= 10^(-10) and 0 < h <= insulatorCutoff q (with charge gap >= 23*U/32 requiring h <= U/10^15) rather than arbitrary U/t."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified on an x86-64 Linux host (2026-12-28 UTC) via a single-pass clean build of all 2,318 buildable modules (VERIFY_JOBS=4 scripts/verify.sh), full 21,771-declaration local axiom and interface audit (scripts/Interface.lean), and dual-kernel Lake Comparator replay inside bubblewrap with both con-ron --jobs=2 --verified (91,050 accepted declarations, ~27 s) and Lean 4.36.0's default kernel (~207 s; total wall time 1,775.1 s, peak sampled summed RSS 16,020,052 KiB, exit status 0). Standalone packaging kept all 2,320 Lean source files 100% byte-for-byte identical (invariant lean-sha256 df9ba9ddecb01d60f6806dabb3e5300d9ad92fe5cd0c6ad8fdae54028f65df9d), removed internal development notes, added CITATION.cff, palomar-preflight.yml, complete v0.4 metadata, and English documentation. These checks constitute a local self-assessment rather than independent peer review or hosted Palomar certification. See docs/Verification.md."
+  },
+  "alignment": {
+    "targets": [
+      "Exciton.bilayer_phases",
+      "Exciton.canonical_response",
+      "Exciton.plane_bounds",
+      "Exciton.fixed_distance",
+      "Exciton.no_flat_bands",
+      "Exciton.all_temperatures",
+      "Exciton.insulating_ground",
+      "Exciton.plateau_energies",
+      "Exciton.ground_multiplet",
+      "Exciton.interior_charge"
+    ]
+  }
+}

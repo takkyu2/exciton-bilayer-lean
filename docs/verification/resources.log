@@ -1,0 +1,19 @@
+     0.00 s  Start UTC 2026-12-28 12:02:35
+     0.00 s  VERIFY_JOBS=4 scripts/verify.sh
+     0.00 s  RSS in KiB. The tree sum counts shared pages more than once. Sample interval 1 s.
+     1.00 s  Start lake pid=498308
+     2.00 s  End lake pid=498308 seconds=1.00 peak_RSS_KiB=3952
+  1466.16 s  Start leanexport pid=523908
+  1474.17 s  Start leanexport pid=524114
+  1474.17 s  End leanexport pid=523908 seconds=8.01 peak_RSS_KiB=6747780
+  1510.19 s  End leanexport pid=524114 seconds=36.02 peak_RSS_KiB=8015392
+  1512.19 s  Start lake pid=524539
+  1540.21 s  Start con-ron pid=524770
+  1567.24 s  Start leanchecker pid=525487
+  1567.24 s  End con-ron pid=524770 seconds=27.03 peak_RSS_KiB=838948
+  1774.49 s  End lake pid=524539 seconds=262.30 peak_RSS_KiB=1726556
+  1774.49 s  End leanchecker pid=525487 seconds=207.25 peak_RSS_KiB=1579212
+  1775.11 s  Process tree peak sampled sum_RSS_KiB=16020052
+  1775.11 s  Child maxrss_KiB=8015220
+  1775.11 s  Child CPU user=4590.34 s system=1181.97 s
+  1775.11 s  Exit status 0
